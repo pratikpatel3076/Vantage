@@ -1,0 +1,240 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #1D4ED8;
+    --color-primary-hover: #1E40AF;
+    --color-secondary: #334155;
+    --color-success: #059669;
+    --color-warning: #D97706;
+    --color-danger: #DC2626;
+    --color-surface: #FFFFFF;
+    --color-surface-card: #FFFFFF;
+    --color-surface-card-hover: #F8FAFC;
+    --color-border: #E2E8F0;
+    --color-text-main: #0F172A;
+    --color-text-muted: #475569;
+    --color-muted-surface: #F1F5F9;
+    
+    --font-heading: 'Inter', sans-serif;
+    --font-sans: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F1F5F9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  /* Institutional Data-Room Card */
+  .vantage-card,
+  .arcade-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .vantage-card:hover,
+  .arcade-card:hover {
+    border-color: #CBD5E1;
+    box-shadow: 0 2px 4px 0 rgba(15, 23, 42, 0.06);
+  }
+
+  .vantage-card-dotted,
+  .arcade-card-dotted {
+    background-color: #F8FAFC;
+    border: 1px dashed #CBD5E1;
+    border-radius: 8px;
+  }
+
+  /* Primary Button */
+  .vantage-btn-primary,
+  .arcade-btn-primary {
+    background-color: #1D4ED8;
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: 1px solid #1D4ED8;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+
+  .vantage-btn-primary:hover,
+  .arcade-btn-primary:hover {
+    background-color: #1E40AF;
+    border-color: #1E40AF;
+  }
+
+  .vantage-btn-primary:active,
+  .arcade-btn-primary:active {
+    background-color: #1E3A8A;
+  }
+
+  /* Secondary Button */
+  .vantage-btn-secondary,
+  .arcade-btn-secondary {
+    background-color: #FFFFFF;
+    color: #334155;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: 1px solid #CBD5E1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+
+  .vantage-btn-secondary:hover,
+  .arcade-btn-secondary:hover {
+    background-color: #F8FAFC;
+    border-color: #94A3B8;
+    color: #0F172A;
+  }
+
+  /* Input Controls */
+  .vantage-input,
+  .arcade-input {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    color: #0F172A;
+    font-family: var(--font-sans);
+    padding: 0.5rem 0.75rem;
+    width: 100%;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .vantage-input:focus,
+  .arcade-input:focus {
+    outline: none;
+    border-color: #1D4ED8;
+    box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+  }
+
+  /* Badges */
+  .vantage-badge,
+  .arcade-badge {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+
+  .vantage-badge-primary,
+  .arcade-badge-primary {
+    color: #1D4ED8;
+    background-color: #EFF6FF;
+    border: 1px solid #BFDBFE;
+  }
+
+  .vantage-badge-secondary,
+  .arcade-badge-secondary {
+    color: #334155;
+    background-color: #F1F5F9;
+    border: 1px solid #CBD5E1;
+  }
+
+  .vantage-badge-success,
+  .arcade-badge-success {
+    color: #047857;
+    background-color: #ECFDF5;
+    border: 1px solid #A7F3D0;
+  }
+
+  .vantage-badge-warning,
+  .arcade-badge-warning {
+    color: #B45309;
+    background-color: #FFFBEB;
+    border: 1px solid #FDE68A;
+  }
+
+  .vantage-badge-danger,
+  .arcade-badge-danger {
+    color: #B91C1C;
+    background-color: #FEF2F2;
+    border: 1px solid #FCA5A5;
+  }
+
+  /* Funding Readiness Score Progress Bar */
+  .vantage-progress-outer,
+  .arcade-progress-outer {
+    height: 8px;
+    background: #E2E8F0;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    border: none;
+  }
+
+  .vantage-progress-inner,
+  .arcade-progress-inner {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.8s ease;
+    background-color: #1D4ED8;
+  }
+}
+
