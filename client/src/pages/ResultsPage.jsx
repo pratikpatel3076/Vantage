@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { 
-  CheckCircle2, AlertTriangle, ShieldAlert, Lightbulb, 
-  Target, ArrowLeft, RefreshCw, Sparkles, DollarSign, Users, MapPin, Edit3 
+  ArrowLeft, RefreshCw, Sparkles, DollarSign, Users, MapPin, Edit3 
 } from 'lucide-react';
 
 export default function ResultsPage() {
@@ -85,15 +84,13 @@ export default function ResultsPage() {
 
   if (loading) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-6">
-        <div className="w-12 h-12 bg-blue-700 rounded-md mx-auto flex items-center justify-center animate-spin shadow-sm">
-          <RefreshCw className="w-6 h-6 text-white" />
+      <div className="max-w-4xl mx-auto px-6 py-24 text-center space-y-6 animate-page-entrance">
+        <div className="w-12 h-12 border-2 border-accent border-t-transparent rounded-full mx-auto animate-spin"></div>
+        <div className="font-serif font-semibold text-lg text-ink">
+          Evaluating Pitch Readiness & Matching Funding Opportunities...
         </div>
-        <div className="font-heading font-bold text-sm text-slate-900">
-          Evaluating Pitch Readiness & Matching Funding Schemes...
-        </div>
-        <p className="font-sans text-xs text-slate-500">
-          Executing Groq Llama-3.3 evaluation pipeline...
+        <p className="font-sans text-xs text-ink-muted">
+          Executing Groq Llama-3.3 institutional evaluation pipeline...
         </p>
       </div>
     );
@@ -101,13 +98,13 @@ export default function ResultsPage() {
 
   if (error || !data || !data.startup) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-16 text-center space-y-6">
-        <div className="p-6 bg-red-50 border border-red-200 rounded-md max-w-xl mx-auto space-y-4">
-          <AlertTriangle className="w-8 h-8 text-red-600 mx-auto" />
-          <h2 className="font-heading font-bold text-base text-red-900">Evaluation Record Not Found</h2>
-          <p className="font-sans text-xs text-red-700">{error || "Could not load evaluation data."}</p>
-          <Link to="/" className="vantage-btn-primary inline-flex">
-            <ArrowLeft className="w-4 h-4" /> Return to Proposal Form
+      <div className="max-w-4xl mx-auto px-6 py-20 text-center space-y-6 animate-page-entrance">
+        <div className="p-8 bg-surface border border-border rounded-card max-w-xl mx-auto space-y-4 shadow-card">
+          <div className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-risk">Evaluation Error</div>
+          <h2 className="font-serif font-semibold text-xl text-ink">Evaluation Record Not Found</h2>
+          <p className="font-sans text-xs text-ink-muted">{error || "Could not retrieve evaluation data."}</p>
+          <Link to="/" className="bg-accent text-white font-sans text-xs font-semibold px-4 py-2 rounded-btn inline-flex items-center gap-2 hover:bg-accent-hover transition-colors">
+            <ArrowLeft className="w-4 h-4 stroke-[1.5]" /> Return to Proposal Form
           </Link>
         </div>
       </div>
@@ -117,137 +114,140 @@ export default function ResultsPage() {
   const { startup, evaluation } = data;
   const score = evaluation ? evaluation.readinessScore : 0;
 
-  // Determine score color styling according to design.md
-  let scoreBadgeClass = "vantage-badge-warning";
-  let scoreColorText = "text-amber-700";
+  // Determine score color according to DESIGN.md rule:
+  // ≥75 positive green (#3A6B4A), 50-74 ink neutral (#1C1B19), <50 risk rust (#A6432E)
+  let scoreColorClass = "text-ink";
   let statusText = "MODERATE READINESS";
+  let statusBadgeClass = "border-border text-ink-muted bg-page";
 
   if (score >= 75) {
-    scoreBadgeClass = "vantage-badge-success";
-    scoreColorText = "text-emerald-700";
+    scoreColorClass = "text-positive";
     statusText = "HIGH READINESS";
+    statusBadgeClass = "border-positive/30 text-positive bg-positive/5";
   } else if (score < 50) {
-    scoreBadgeClass = "vantage-badge-danger";
-    scoreColorText = "text-red-700";
+    scoreColorClass = "text-risk";
     statusText = "NEEDS IMPROVEMENT";
+    statusBadgeClass = "border-risk/30 text-risk bg-risk/5";
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
+    <div className="max-w-6xl mx-auto px-6 sm:px-10 py-10 space-y-12 animate-page-entrance">
       
       {/* Navigation Top */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <Link to="/" className="font-sans text-xs font-semibold text-slate-600 hover:text-blue-700 flex items-center gap-2">
-          <ArrowLeft className="w-4 h-4 text-blue-700" /> Back to Proposal Input
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+        <Link to="/" className="font-sans text-xs font-medium text-ink-muted hover:text-ink flex items-center gap-2 transition-colors">
+          <ArrowLeft className="w-4 h-4 stroke-[1.5]" /> Back to Proposal Input
         </Link>
 
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => setIsImproving(!isImproving)}
-            className="vantage-btn-secondary text-xs"
-          >
-            <Edit3 className="w-4 h-4 text-blue-700" />
-            <span>{isImproving ? "Close Pitch Editor" : "Refine Pitch & Recalculate"}</span>
-          </button>
-        </div>
+        <button
+          onClick={() => setIsImproving(!isImproving)}
+          className="border border-border bg-surface hover:bg-page text-ink text-xs font-medium px-3.5 py-2 rounded-btn transition-colors flex items-center gap-2 cursor-pointer"
+        >
+          <Edit3 className="w-4 h-4 text-accent stroke-[1.5]" />
+          <span>{isImproving ? "Close Pitch Editor" : "Refine Pitch & Recalculate"}</span>
+        </button>
       </div>
 
-      {/* Main Score Header Card */}
-      <div className="vantage-card p-6 sm:p-8 space-y-6 relative overflow-hidden bg-white border border-slate-200">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
-          
-          {/* Left: Score Gauge / Badge */}
-          <div className="flex flex-col sm:flex-row items-center gap-6 w-full lg:w-auto text-center sm:text-left">
-            <div className="relative shrink-0">
-              <div className="w-32 h-32 sm:w-36 sm:h-36 bg-slate-50 border border-slate-200 rounded-lg flex flex-col items-center justify-center shadow-xs">
-                <span className="font-heading text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Readiness</span>
-                <span className={`font-mono text-4xl sm:text-5xl font-bold my-1 ${scoreColorText}`}>
-                  {score}
-                </span>
-                <span className="font-mono text-[10px] text-slate-400">OUT OF 100</span>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <div className="inline-block">
-                <span className={`vantage-badge ${scoreBadgeClass}`}>
-                  {statusText}
-                </span>
-              </div>
-              <h1 className="text-xl sm:text-2xl font-heading font-bold text-slate-900">
-                {startup.startupName}
-              </h1>
-              <div className="flex flex-wrap items-center gap-2 font-sans text-xs text-slate-600">
-                <span className="bg-slate-50 px-2.5 py-1 rounded border border-slate-200">
-                  Founder: <strong className="text-slate-900">{startup.founderName}</strong>
-                </span>
-                <span className="bg-slate-50 px-2.5 py-1 rounded border border-slate-200">
-                  Sector: <strong className="text-blue-700">{startup.sector}</strong>
-                </span>
-                <span className="bg-slate-50 px-2.5 py-1 rounded border border-slate-200">
-                  Stage: <strong className="text-slate-900">{startup.stage}</strong>
-                </span>
-              </div>
+      {/* Main Score Header Section (DESIGN.md Centerpiece) */}
+      <div className="bg-surface border border-border rounded-card p-6 sm:p-10 shadow-card space-y-8">
+        
+        {/* Startup Title & Metadata Header */}
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 border-b border-border pb-6">
+          <div className="space-y-2">
+            <span className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+              Institutional Evaluation Record
+            </span>
+            <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
+              {startup.startupName}
+            </h1>
+            <div className="flex flex-wrap items-center gap-3 font-sans text-xs text-ink-muted pt-1">
+              <span>Founder: <strong className="text-ink font-medium">{startup.founderName}</strong></span>
+              <span>·</span>
+              <span>Sector: <strong className="text-accent font-medium">{startup.sector}</strong></span>
+              <span>·</span>
+              <span>Stage: <strong className="text-ink font-medium">{startup.stage}</strong></span>
             </div>
           </div>
 
-          {/* Right: Metrics summary */}
-          <div className="grid grid-cols-2 gap-4 w-full lg:w-72 bg-slate-50 p-4 rounded-md border border-slate-200">
+          <div className="flex items-center gap-6 bg-page p-4 rounded-btn border border-border shrink-0">
             <div>
-              <div className="font-sans text-xs font-semibold text-slate-500 flex items-center gap-1 uppercase tracking-wider">
-                <DollarSign className="w-3.5 h-3.5 text-blue-700" /> Funding Ask
+              <div className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-muted flex items-center gap-1">
+                <DollarSign className="w-3.5 h-3.5 stroke-[1.5] text-accent" /> Funding Ask
               </div>
-              <div className="font-mono text-lg font-bold text-slate-900 mt-1">₹{startup.fundingAskLakhs}L</div>
+              <div className="font-mono text-lg font-bold text-ink mt-0.5">₹{startup.fundingAskLakhs}L</div>
             </div>
-            <div>
-              <div className="font-sans text-xs font-semibold text-slate-500 flex items-center gap-1 uppercase tracking-wider">
-                <Users className="w-3.5 h-3.5 text-slate-600" /> Team Size
+            <div className="border-l border-border pl-6">
+              <div className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-muted flex items-center gap-1">
+                <Users className="w-3.5 h-3.5 stroke-[1.5] text-ink-muted" /> Team Size
               </div>
-              <div className="font-mono text-lg font-bold text-slate-900 mt-1">{startup.teamSize} Members</div>
+              <div className="font-mono text-lg font-bold text-ink mt-0.5">{startup.teamSize}</div>
+            </div>
+          </div>
+        </div>
+
+        {/* The Score Reveal Layout (Exact DESIGN.md Specs) */}
+        <div className="space-y-6">
+          <div>
+            <div className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted mb-2 flex items-center justify-between">
+              <span>READINESS SCORE</span>
+              <span className={`text-xs font-mono font-semibold px-2 py-0.5 rounded-chip border ${statusBadgeClass}`}>
+                {statusText}
+              </span>
+            </div>
+
+            <div className="flex items-baseline gap-2">
+              <span className={`font-mono text-[4rem] font-bold leading-none tracking-tight ${scoreColorClass}`}>
+                {score}
+              </span>
+              <span className="font-mono text-2xl font-bold text-ink-muted opacity-60">
+                /100
+              </span>
+            </div>
+          </div>
+
+          {/* AI Executive Summary Verdict directly below score in Fraunces italic */}
+          {evaluation && evaluation.summary && (
+            <div className="pt-2">
+              <p className="font-serif italic text-xl sm:text-2xl text-ink leading-snug">
+                "{evaluation.summary}"
+              </p>
+            </div>
+          )}
+
+          {/* Functional Score Progress Bar */}
+          <div className="space-y-1.5 pt-2">
+            <div className="h-1.5 bg-border rounded-full overflow-hidden">
+              <div 
+                className={`h-full transition-all duration-700 ${
+                  score >= 75 ? 'bg-positive' : score < 50 ? 'bg-risk' : 'bg-accent'
+                }`}
+                style={{ width: `${score}%` }}
+              ></div>
             </div>
           </div>
 
         </div>
-
-        {/* Score Progress Bar */}
-        <div className="space-y-1.5">
-          <div className="flex justify-between text-xs font-sans font-medium text-slate-600">
-            <span>Funding Readiness Level</span>
-            <span className="font-mono">{score}% Match Index</span>
-          </div>
-          <div className="vantage-progress-outer">
-            <div className="vantage-progress-inner" style={{ width: `${score}%` }}></div>
-          </div>
-        </div>
-
-        {/* Executive Summary */}
-        {evaluation && evaluation.summary && (
-          <div className="p-4 bg-slate-50 border-l-4 border-blue-700 rounded-r-md font-sans text-sm text-slate-800">
-            <span className="font-heading font-bold text-xs text-slate-900 block mb-1 uppercase tracking-wider">Executive Verdict:</span>
-            "{evaluation.summary}"
-          </div>
-        )}
 
       </div>
 
       {/* IMPROVEMENT LOOP INTERACTIVE DRAWER */}
       {isImproving && (
-        <div className="vantage-card p-6 sm:p-8 space-y-4 bg-slate-50 border-slate-300">
-          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-            <div className="font-heading font-bold text-sm text-slate-900 flex items-center gap-2">
-              <RefreshCw className="w-4 h-4 text-blue-700" />
-              Proposal Optimization: Refine & Resubmit Pitch
+        <div className="bg-surface border border-border rounded-card p-6 sm:p-8 space-y-4 shadow-card">
+          <div className="flex items-center justify-between border-b border-border pb-3">
+            <div className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink flex items-center gap-2">
+              <RefreshCw className="w-4 h-4 text-accent stroke-[1.5]" />
+              Proposal Optimization: Refine Pitch Narrative
             </div>
             <button
               onClick={() => setIsImproving(false)}
-              className="text-xs font-sans text-slate-500 hover:text-slate-900"
+              className="text-xs font-sans text-ink-muted hover:text-ink cursor-pointer"
             >
               ✕ Close
             </button>
           </div>
 
-          <p className="font-sans text-xs text-slate-600">
-            Address identified weaknesses or missing financial projections below to recalculate your readiness score.
+          <p className="font-sans text-xs text-ink-muted">
+            Address identified structural weaknesses or missing unit economics below to recalculate your readiness score.
           </p>
 
           <form onSubmit={handleResubmitImprovedPitch} className="space-y-4">
@@ -255,7 +255,7 @@ export default function ResultsPage() {
               rows="6"
               value={improvedPitch}
               onChange={(e) => setImprovedPitch(e.target.value)}
-              className="vantage-input text-sm"
+              className="bg-surface border border-border rounded-btn px-3.5 py-2.5 text-sm text-ink font-sans leading-relaxed focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors duration-150 w-full"
               placeholder="Refine pitch details here..."
             ></textarea>
 
@@ -263,24 +263,24 @@ export default function ResultsPage() {
               <button
                 type="button"
                 onClick={() => setIsImproving(false)}
-                className="px-3.5 py-2 font-sans text-xs font-semibold text-slate-600 hover:text-slate-900"
+                className="px-3.5 py-2 font-sans text-xs font-medium text-ink-muted hover:text-ink cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={resubmitting}
-                className="vantage-btn-primary text-xs"
+                className="bg-accent hover:bg-accent-hover text-white text-xs font-semibold px-4 py-2 rounded-btn transition-colors flex items-center gap-2 cursor-pointer"
               >
                 {resubmitting ? (
                   <>
-                    <RefreshCw className="w-4 h-4 animate-spin" />
+                    <RefreshCw className="w-4 h-4 animate-spin stroke-[1.5]" />
                     <span>Recalculating Score...</span>
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-4 h-4" />
-                    <span>Recalculate Readiness Score</span>
+                    <Sparkles className="w-4 h-4 stroke-[1.5]" />
+                    <span>Recalculate Score</span>
                   </>
                 )}
               </button>
@@ -289,152 +289,130 @@ export default function ResultsPage() {
         </div>
       )}
 
-      {/* 4-GRID EXPLAINABLE EVALUATION SECTION */}
+      {/* 4-GRID EXPLAINABLE EVALUATION SECTION (EDITORIAL SIDEBAR NOTES PER DESIGN.MD) */}
       {evaluation && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           
-          {/* Strengths */}
-          <div className="vantage-card p-6 space-y-4 bg-white border-slate-200">
-            <div className="flex items-center gap-2 border-b border-slate-200 pb-3">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-              <h3 className="font-heading font-bold text-xs text-slate-900 uppercase tracking-wider">Key Strengths</h3>
-            </div>
-            <ul className="space-y-2 font-sans text-xs">
+          {/* Key Strengths */}
+          <div className="space-y-3">
+            <span className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted block">
+              KEY STRENGTHS
+            </span>
+            <div className="border-l-2 border-positive pl-4 space-y-3 py-1">
               {evaluation.strengths && evaluation.strengths.map((str, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-slate-700 bg-emerald-50/60 p-3 rounded border border-emerald-100">
-                  <span className="text-emerald-700 font-bold">✓</span>
-                  <span>{str}</span>
-                </li>
+                <p key={idx} className="font-sans text-sm text-ink leading-relaxed">
+                  {str}
+                </p>
               ))}
-            </ul>
+            </div>
           </div>
 
-          {/* Weaknesses */}
-          <div className="vantage-card p-6 space-y-4 bg-white border-slate-200">
-            <div className="flex items-center gap-2 border-b border-slate-200 pb-3">
-              <AlertTriangle className="w-5 h-5 text-amber-600" />
-              <h3 className="font-heading font-bold text-xs text-slate-900 uppercase tracking-wider">Identified Weaknesses</h3>
-            </div>
-            <ul className="space-y-2 font-sans text-xs">
+          {/* Identified Weaknesses */}
+          <div className="space-y-3">
+            <span className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted block">
+              IDENTIFIED WEAKNESSES
+            </span>
+            <div className="border-l-2 border-risk pl-4 space-y-3 py-1">
               {evaluation.weaknesses && evaluation.weaknesses.map((wk, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-slate-700 bg-amber-50/60 p-3 rounded border border-amber-100">
-                  <span className="text-amber-700 font-bold">!</span>
-                  <span>{wk}</span>
-                </li>
+                <p key={idx} className="font-sans text-sm text-ink leading-relaxed">
+                  {wk}
+                </p>
               ))}
-            </ul>
+            </div>
           </div>
 
-          {/* Risks */}
-          <div className="vantage-card p-6 space-y-4 bg-white border-slate-200">
-            <div className="flex items-center gap-2 border-b border-slate-200 pb-3">
-              <ShieldAlert className="w-5 h-5 text-red-600" />
-              <h3 className="font-heading font-bold text-xs text-slate-900 uppercase tracking-wider">Investment Risks</h3>
-            </div>
-            <ul className="space-y-2 font-sans text-xs">
+          {/* Investment Risks */}
+          <div className="space-y-3">
+            <span className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted block">
+              INVESTMENT RISKS
+            </span>
+            <div className="border-l-2 border-risk pl-4 space-y-3 py-1">
               {evaluation.risks && evaluation.risks.map((rk, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-slate-700 bg-red-50/60 p-3 rounded border border-red-100">
-                  <span className="text-red-700 font-bold">⚡</span>
-                  <span>{rk}</span>
-                </li>
+                <p key={idx} className="font-sans text-sm text-ink leading-relaxed">
+                  {rk}
+                </p>
               ))}
-            </ul>
+            </div>
           </div>
 
-          {/* Actionable Suggestions */}
-          <div className="vantage-card p-6 space-y-4 bg-white border-slate-200">
-            <div className="flex items-center gap-2 border-b border-slate-200 pb-3">
-              <Lightbulb className="w-5 h-5 text-blue-700" />
-              <h3 className="font-heading font-bold text-xs text-slate-900 uppercase tracking-wider">Actionable Recommendations</h3>
-            </div>
-            <ul className="space-y-2 font-sans text-xs">
+          {/* Actionable Recommendations */}
+          <div className="space-y-3">
+            <span className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted block">
+              ACTIONABLE RECOMMENDATIONS
+            </span>
+            <div className="border-l-2 border-accent pl-4 space-y-3 py-1">
               {evaluation.improvementSuggestions && evaluation.improvementSuggestions.map((sug, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-slate-700 bg-blue-50/60 p-3 rounded border border-blue-100">
-                  <span className="text-blue-700 font-bold">→</span>
-                  <span>{sug}</span>
-                </li>
+                <p key={idx} className="font-sans text-sm text-ink leading-relaxed">
+                  {sug}
+                </p>
               ))}
-            </ul>
+            </div>
           </div>
 
         </div>
       )}
 
-      {/* MATCHED FUNDING OPPORTUNITIES SECTION */}
-      <div className="space-y-6 pt-4">
+      {/* MATCHED OPPORTUNITIES (EDITORIAL INDEX LIST PER DESIGN.MD) */}
+      <div className="space-y-6 pt-4 border-t border-border">
         
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h2 className="font-heading font-bold text-lg text-slate-900 flex items-center gap-2">
-              <Target className="w-5 h-5 text-blue-700" />
-              Matched Funding Opportunities ({matches.length})
+            <h2 className="font-serif font-semibold text-xl text-ink">
+              Matched Opportunities ({matches.length})
             </h2>
-            <p className="font-sans text-xs text-slate-500 mt-1">
-              Deterministic rule-based matching based on sector focus, stage eligibility, and ticket size range.
+            <p className="font-sans text-xs text-ink-muted mt-1">
+              Deterministic rule-based matching aligned with sector focus, stage eligibility, and ticket size range.
             </p>
           </div>
-          <span className="vantage-badge vantage-badge-secondary">
+          <span className="font-mono text-xs text-ink-muted border border-border bg-page px-2.5 py-1 rounded-chip">
             Verified Indian Schemes
           </span>
         </div>
 
         {matches.length === 0 ? (
-          <div className="vantage-card p-8 text-center text-slate-500 font-sans text-sm">
-            No specific funding opportunities matched your sector and ask criteria. Try adjusting your ask or stage in the proposal form.
+          <div className="p-8 text-center text-ink-muted font-sans text-sm border border-border rounded-card bg-surface">
+            No specific funding opportunities matched your sector and ask criteria. Adjust proposal parameters to re-evaluate.
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-4">
+          <div className="divide-y divide-border border-t border-b border-border">
             {matches.map((item, idx) => {
               const opp = item.opportunity;
               return (
-                <div 
-                  key={opp._id || idx}
-                  className={`vantage-card p-6 space-y-4 bg-white ${item.isExactMatch ? 'border-2 border-emerald-600 shadow-xs' : ''}`}
-                >
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div className="space-y-2">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="vantage-badge vantage-badge-primary">
-                          {opp.type}
+                <div key={opp._id || idx} className="py-6 space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                    <div className="flex items-baseline gap-3 flex-wrap">
+                      <h3 className="font-sans text-base font-semibold text-ink">{opp.name}</h3>
+                      <span className="font-sans text-xs text-ink-muted">
+                        {opp.type} · {opp.region}
+                      </span>
+                      {item.isExactMatch && (
+                        <span className="font-mono text-xs text-positive font-semibold">
+                          ★ High Compatibility
                         </span>
-                        {item.isExactMatch && (
-                          <span className="vantage-badge vantage-badge-success">
-                            ★ High Compatibility
-                          </span>
-                        )}
-                        <span className="text-xs font-sans text-slate-500 flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5 text-slate-400" /> {opp.region}
-                        </span>
-                      </div>
-                      <h3 className="font-heading font-bold text-base text-slate-900">{opp.name}</h3>
+                      )}
                     </div>
 
-                    <div className="text-left md:text-right bg-slate-50 p-3 rounded-md border border-slate-200 shrink-0">
-                      <div className="font-sans text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Ticket Size Range</div>
-                      <div className="font-mono text-sm font-bold text-slate-900">
-                        ₹{opp.ticketSizeMinLakhs}L – ₹{opp.ticketSizeMaxLakhs}L
-                      </div>
+                    <div className="font-mono text-sm font-bold text-ink shrink-0">
+                      ₹{opp.ticketSizeMinLakhs}L – ₹{opp.ticketSizeMaxLakhs}L
                     </div>
                   </div>
 
-                  <p className="font-sans text-xs text-slate-600 leading-relaxed">
+                  <p className="font-sans text-sm text-ink-muted leading-relaxed">
                     {opp.description}
                   </p>
 
-                  {/* WHY MATCHED REASON BANNER */}
-                  <div className="p-3 bg-slate-50 border-l-4 border-blue-700 rounded-r-md font-sans text-xs text-slate-800">
-                    <span className="font-heading font-bold text-[10px] text-slate-900 block mb-0.5 uppercase tracking-wider">
+                  <div className="p-3 bg-page border-l-2 border-accent rounded-r-btn font-sans text-xs text-ink">
+                    <span className="font-sans font-semibold text-ink-muted uppercase tracking-[0.08em] block mb-0.5 text-[10px]">
                       Matching Rationale:
                     </span>
                     {item.whyMatched}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 pt-1 font-sans text-xs text-slate-500">
-                    <span>Sectors: <strong className="text-slate-900">{opp.sectorFocus.join(', ')}</strong></span>
-                    <span>•</span>
-                    <span>Stages: <strong className="text-slate-900">{opp.stageFocus.join(', ')}</strong></span>
+                  <div className="flex flex-wrap items-center gap-3 font-sans text-xs text-ink-muted pt-1">
+                    <span>Sectors: <strong className="text-ink font-medium">{opp.sectorFocus.join(', ')}</strong></span>
+                    <span>·</span>
+                    <span>Stages: <strong className="text-ink font-medium">{opp.stageFocus.join(', ')}</strong></span>
                   </div>
-
                 </div>
               );
             })}

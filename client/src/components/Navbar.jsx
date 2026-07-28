@@ -6,47 +6,45 @@ export default function Navbar() {
   const location = useLocation();
 
   return (
-    <header className="border-b border-slate-200 bg-white sticky top-0 z-50 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header className="border-b border-border bg-surface sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between">
         
         {/* Brand */}
         <Link to="/" className="flex items-center gap-3 group no-underline">
-          <div className="w-9 h-9 bg-blue-700 rounded-md flex items-center justify-center shadow-sm group-hover:bg-blue-800 transition-colors">
-            <Building2 className="w-5 h-5 text-white" />
-          </div>
+          <Building2 className="w-5 h-5 text-accent stroke-[1.5]" />
           <div>
-            <div className="font-heading font-bold text-base text-slate-900 leading-tight flex items-center gap-2">
-              Vantage <span className="text-[10px] font-mono bg-slate-100 text-slate-700 border border-slate-200 font-semibold px-2 py-0.5 rounded">v1.0</span>
+            <div className="font-serif font-semibold text-lg text-ink leading-tight flex items-center gap-2">
+              Vantage <span className="text-[10px] font-mono bg-page text-ink-muted border border-border font-medium px-1.5 py-0.5 rounded-chip">v1.0</span>
             </div>
-            <div className="text-[10px] font-sans font-semibold text-slate-500 tracking-wider uppercase">
+            <div className="text-[10px] font-sans font-semibold text-ink-muted tracking-[0.08em] uppercase">
               Institutional Funding Intelligence
             </div>
           </div>
         </Link>
 
         {/* Navigation links */}
-        <nav className="flex items-center gap-2 sm:gap-3">
+        <nav className="flex items-center gap-3 sm:gap-4">
           <Link
             to="/"
-            className={`font-sans text-xs font-semibold px-3.5 py-2 rounded-md transition-all flex items-center gap-2 ${
+            className={`font-sans text-xs font-medium px-3.5 py-2 rounded-btn transition-colors duration-150 flex items-center gap-2 ${
               location.pathname === '/'
-                ? 'bg-blue-700 text-white shadow-sm'
-                : 'bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 border border-slate-200'
+                ? 'bg-accent text-white shadow-xs'
+                : 'text-ink-muted hover:text-ink hover:bg-page'
             }`}
           >
-            <FileText className={`w-4 h-4 ${location.pathname === '/' ? 'text-white' : 'text-slate-500'}`} />
+            <FileText className={`w-4 h-4 stroke-[1.5] ${location.pathname === '/' ? 'text-white' : 'text-ink-muted'}`} />
             <span>Submit Proposal</span>
           </Link>
 
           <Link
             to="/investor"
-            className={`font-sans text-xs font-semibold px-3.5 py-2 rounded-md transition-all flex items-center gap-2 ${
+            className={`font-sans text-xs font-medium px-3.5 py-2 rounded-btn transition-colors duration-150 flex items-center gap-2 ${
               location.pathname === '/investor'
-                ? 'bg-blue-700 text-white shadow-sm'
-                : 'bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 border border-slate-200'
+                ? 'bg-accent text-white shadow-xs'
+                : 'text-ink-muted hover:text-ink hover:bg-page'
             }`}
           >
-            <BarChart3 className={`w-4 h-4 ${location.pathname === '/investor' ? 'text-white' : 'text-slate-500'}`} />
+            <BarChart3 className={`w-4 h-4 stroke-[1.5] ${location.pathname === '/investor' ? 'text-white' : 'text-ink-muted'}`} />
             <span>Investor Analytics</span>
           </Link>
         </nav>

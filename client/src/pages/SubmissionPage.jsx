@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ShieldCheck, ArrowRight, CheckCircle2, AlertCircle, RefreshCw, Layers, Sliders, FileText } from 'lucide-react';
+import { ShieldCheck, ArrowRight, CheckCircle2, AlertCircle, RefreshCw, Layers, Sliders } from 'lucide-react';
 
 const SECTORS = ['Fintech', 'Healthtech', 'Edtech', 'Agritech', 'SaaS', 'DeepTech', 'Climate', 'Consumer', 'Other'];
 const STAGES = ['Idea', 'Prototype/POC', 'MVP', 'Early Revenue', 'Growth'];
@@ -137,57 +137,46 @@ export default function SubmissionPage() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
+    <div className="max-w-6xl mx-auto px-6 sm:px-10 py-10 space-y-12 animate-page-entrance">
       
       {/* Hero Header */}
-      <div className="vantage-card p-6 sm:p-8 bg-white border border-slate-200">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-slate-100 border border-slate-200 text-slate-700 font-sans font-semibold text-xs rounded">
-              <ShieldCheck className="w-3.5 h-3.5 text-blue-700" />
-              Institutional Funding Readiness & Matching Engine
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-heading font-bold text-slate-900 leading-tight">
-              Evaluate Startup Pitch & Unlock Funding
-            </h1>
-            <p className="text-slate-600 font-sans text-sm leading-relaxed">
-              Submit your startup proposal for automated institutional evaluation. Generate a readiness score (0–100), identify key risks and improvement areas, and evaluate fit with Indian government schemes, grants, incubators, and investors.
-            </p>
-          </div>
-
-          <div className="vantage-card-dotted p-4 w-full md:w-auto text-center space-y-1.5 bg-slate-50 border-slate-300 shrink-0">
-            <div className="font-heading font-bold text-xs text-slate-800 uppercase tracking-wider">Evaluation Presets</div>
-            <div className="text-xs text-slate-500 font-sans">1-Click Benchmark Startups</div>
-            <div className="text-xs text-slate-700 font-sans font-semibold flex items-center justify-center gap-1 mt-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Verified Scheme Criteria
-            </div>
-          </div>
+      <div className="space-y-4 max-w-3xl">
+        <div className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted flex items-center gap-2">
+          <ShieldCheck className="w-4 h-4 text-accent stroke-[1.5]" />
+          Institutional Readiness & Opportunity Evaluation
         </div>
+        <h1 className="font-serif text-[2.75rem] font-semibold leading-[1.1] text-ink tracking-tight">
+          Evaluate Startup Pitch & Unlock Capital
+        </h1>
+        <p className="font-sans text-base text-ink-muted leading-relaxed">
+          Submit your startup proposal for automated institutional evaluation. Generate a readiness score (0–100), identify structural risks, and evaluate alignment with Indian government schemes, grants, incubators, and investors.
+        </p>
       </div>
 
       {/* Preset Launcher */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <label className="font-heading font-semibold text-xs text-slate-700 uppercase tracking-wider flex items-center gap-2">
-            <Sliders className="w-4 h-4 text-blue-700" /> Sample Benchmark Presets:
-          </label>
-          <span className="text-xs font-sans text-slate-500">Select a pre-populated proposal to test analysis</span>
+      <div className="space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border pb-3">
+          <div className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted flex items-center gap-2">
+            <Sliders className="w-4 h-4 text-accent stroke-[1.5]" />
+            Sample Benchmark Presets
+          </div>
+          <span className="text-xs font-sans text-ink-muted">Select a pre-populated proposal to run evaluation</span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {DEMO_PRESETS.map((preset, idx) => (
             <button
               key={idx}
               type="button"
               onClick={() => loadPreset(preset)}
-              className="text-left p-4 bg-white border border-slate-200 rounded-md hover:border-blue-600 hover:shadow-sm transition-all group cursor-pointer"
+              className="text-left p-5 bg-surface border border-border rounded-card hover:border-accent hover:shadow-card-hover transition-all duration-150 group cursor-pointer space-y-2"
             >
-              <div className="font-heading text-xs font-bold text-slate-900 group-hover:text-blue-700 transition-colors truncate">
+              <div className="font-sans text-sm font-semibold text-ink group-hover:text-accent transition-colors truncate">
                 {preset.label}
               </div>
-              <div className="text-xs text-slate-500 mt-1 flex items-center justify-between font-sans">
-                <span>{preset.sector} • {preset.stage}</span>
-                <span className="text-slate-900 font-mono font-semibold">₹{preset.fundingAskLakhs}L</span>
+              <div className="text-xs text-ink-muted flex items-center justify-between font-sans pt-1">
+                <span>{preset.sector} · {preset.stage}</span>
+                <span className="text-ink font-mono font-semibold">₹{preset.fundingAskLakhs}L</span>
               </div>
             </button>
           ))}
@@ -195,22 +184,22 @@ export default function SubmissionPage() {
       </div>
 
       {/* Main Form */}
-      <form onSubmit={handleSubmit} className="vantage-card p-6 sm:p-8 space-y-6 bg-white">
+      <form onSubmit={handleSubmit} className="bg-surface border border-border rounded-card p-6 sm:p-10 space-y-8 shadow-card">
         
-        <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-          <h2 className="font-heading font-bold text-base text-slate-900 flex items-center gap-2">
-            <Layers className="w-5 h-5 text-blue-700" /> Startup Proposal Submission Form
+        <div className="flex items-center justify-between border-b border-border pb-4">
+          <h2 className="font-serif font-semibold text-xl text-ink flex items-center gap-2.5">
+            <Layers className="w-5 h-5 text-accent stroke-[1.5]" /> Proposal Intake Form
           </h2>
-          <span className="text-xs font-sans text-slate-500 flex items-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Direct Analyst Intake
+          <span className="text-xs font-sans text-ink-muted flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 text-positive stroke-[1.5]" /> Direct Institutional Intake
           </span>
         </div>
 
         {error && (
-          <div className="p-4 bg-red-50 border border-red-200 rounded-md text-red-800 font-sans text-xs flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+          <div className="p-4 bg-page border border-risk/30 rounded-btn text-risk font-sans text-xs flex items-start gap-3">
+            <AlertCircle className="w-5 h-5 text-risk shrink-0 mt-0.5 stroke-[1.5]" />
             <div>
-              <span className="font-bold">Validation Error: </span> {error}
+              <span className="font-semibold">Validation Notice: </span> {error}
             </div>
           </div>
         )}
@@ -219,8 +208,8 @@ export default function SubmissionPage() {
           
           {/* Founder Name */}
           <div className="space-y-2">
-            <label className="block font-heading font-semibold text-xs text-slate-700 uppercase tracking-wider">
-              Founder / Applicant Name <span className="text-red-500">*</span>
+            <label className="block font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+              Founder / Applicant Name <span className="text-risk">*</span>
             </label>
             <input
               type="text"
@@ -229,14 +218,14 @@ export default function SubmissionPage() {
               onChange={handleInputChange}
               placeholder="e.g. Aarav Sharma"
               required
-              className="vantage-input text-sm"
+              className="bg-surface border border-border rounded-btn px-3.5 py-2.5 text-sm text-ink font-sans focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors duration-150 w-full"
             />
           </div>
 
           {/* Email */}
           <div className="space-y-2">
-            <label className="block font-heading font-semibold text-xs text-slate-700 uppercase tracking-wider">
-              Email Address <span className="text-red-500">*</span>
+            <label className="block font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+              Email Address <span className="text-risk">*</span>
             </label>
             <input
               type="email"
@@ -245,14 +234,14 @@ export default function SubmissionPage() {
               onChange={handleInputChange}
               placeholder="e.g. founder@startup.io"
               required
-              className="vantage-input text-sm"
+              className="bg-surface border border-border rounded-btn px-3.5 py-2.5 text-sm text-ink font-sans focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors duration-150 w-full"
             />
           </div>
 
           {/* Startup Name */}
           <div className="space-y-2">
-            <label className="block font-heading font-semibold text-xs text-slate-700 uppercase tracking-wider">
-              Startup / Project Name <span className="text-red-500">*</span>
+            <label className="block font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+              Startup / Venture Name <span className="text-risk">*</span>
             </label>
             <input
               type="text"
@@ -261,20 +250,20 @@ export default function SubmissionPage() {
               onChange={handleInputChange}
               placeholder="e.g. PayFlow Technologies"
               required
-              className="vantage-input text-sm"
+              className="bg-surface border border-border rounded-btn px-3.5 py-2.5 text-sm text-ink font-sans focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors duration-150 w-full"
             />
           </div>
 
           {/* Sector */}
           <div className="space-y-2">
-            <label className="block font-heading font-semibold text-xs text-slate-700 uppercase tracking-wider">
-              Primary Sector <span className="text-red-500">*</span>
+            <label className="block font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+              Primary Sector <span className="text-risk">*</span>
             </label>
             <select
               name="sector"
               value={formData.sector}
               onChange={handleInputChange}
-              className="vantage-input text-sm"
+              className="bg-surface border border-border rounded-btn px-3.5 py-2.5 text-sm text-ink font-sans focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors duration-150 w-full cursor-pointer"
             >
               {SECTORS.map(sec => (
                 <option key={sec} value={sec}>{sec}</option>
@@ -284,14 +273,14 @@ export default function SubmissionPage() {
 
           {/* Stage */}
           <div className="space-y-2">
-            <label className="block font-heading font-semibold text-xs text-slate-700 uppercase tracking-wider">
-              Development Stage <span className="text-red-500">*</span>
+            <label className="block font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+              Development Stage <span className="text-risk">*</span>
             </label>
             <select
               name="stage"
               value={formData.stage}
               onChange={handleInputChange}
-              className="vantage-input text-sm"
+              className="bg-surface border border-border rounded-btn px-3.5 py-2.5 text-sm text-ink font-sans focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors duration-150 w-full cursor-pointer"
             >
               {STAGES.map(st => (
                 <option key={st} value={st}>{st}</option>
@@ -301,11 +290,11 @@ export default function SubmissionPage() {
 
           {/* Funding Ask */}
           <div className="space-y-2">
-            <label className="block font-heading font-semibold text-xs text-slate-700 uppercase tracking-wider">
-              Funding Ask (₹ Lakhs) <span className="text-red-500">*</span>
+            <label className="block font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+              Funding Ask (₹ Lakhs) <span className="text-risk">*</span>
             </label>
             <div className="relative">
-              <span className="absolute left-3 top-2.5 font-mono font-semibold text-slate-500">₹</span>
+              <span className="absolute left-3.5 top-2.5 font-mono font-medium text-ink-muted">₹</span>
               <input
                 type="number"
                 name="fundingAskLakhs"
@@ -315,16 +304,16 @@ export default function SubmissionPage() {
                 step="0.5"
                 placeholder="25"
                 required
-                className="vantage-input text-sm pl-8 pr-20"
+                className="bg-surface border border-border rounded-btn pl-8 pr-24 py-2.5 text-sm text-ink font-mono focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors duration-150 w-full"
               />
-              <span className="absolute right-3 top-2.5 font-sans text-xs text-slate-400">Lakhs INR</span>
+              <span className="absolute right-3.5 top-2.5 font-sans text-xs text-ink-muted">Lakhs INR</span>
             </div>
           </div>
 
           {/* Team Size */}
-          <div className="space-y-2">
-            <label className="block font-heading font-semibold text-xs text-slate-700 uppercase tracking-wider">
-              Current Team Size <span className="text-red-500">*</span>
+          <div className="space-y-2 md:col-span-2 sm:w-1/2">
+            <label className="block font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+              Current Team Size <span className="text-risk">*</span>
             </label>
             <input
               type="number"
@@ -335,7 +324,7 @@ export default function SubmissionPage() {
               max="500"
               placeholder="3"
               required
-              className="vantage-input text-sm"
+              className="bg-surface border border-border rounded-btn px-3.5 py-2.5 text-sm text-ink font-mono focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors duration-150 w-full"
             />
           </div>
 
@@ -344,11 +333,11 @@ export default function SubmissionPage() {
         {/* Pitch Description */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="block font-heading font-semibold text-xs text-slate-700 uppercase tracking-wider">
-              Pitch Description / Problem-Solution Summary <span className="text-red-500">*</span>
+            <label className="block font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+              Pitch Description & Problem-Solution Overview <span className="text-risk">*</span>
             </label>
-            <span className="text-xs font-mono text-slate-500 font-medium">
-              {formData.description.length} characters
+            <span className="text-xs font-mono text-ink-muted">
+              {formData.description.length} chars
             </span>
           </div>
           <textarea
@@ -356,48 +345,48 @@ export default function SubmissionPage() {
             rows="6"
             value={formData.description}
             onChange={handleInputChange}
-            placeholder="Describe your startup's core innovation, problem solved, target market, current traction/pilots, unit economics, and how funding will be utilized..."
+            placeholder="Detail your venture's core innovation, target market, current traction/pilots, unit economics, and capital allocation plan..."
             required
-            className="vantage-input text-sm leading-relaxed"
+            className="bg-surface border border-border rounded-btn px-3.5 py-2.5 text-sm text-ink font-sans leading-relaxed focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors duration-150 w-full"
           ></textarea>
-          <p className="text-xs font-sans text-slate-500">
-            Note: Include technical specifics, pilot traction metrics, customer feedback, and capital allocation plans for optimum evaluation accuracy.
+          <p className="text-xs font-sans text-ink-muted">
+            Provide technical specifics, pilot traction metrics, customer feedback, and capital deployment milestones for optimal analytical precision.
           </p>
         </div>
 
         {/* Submit CTA */}
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200">
-          <div className="text-xs font-sans text-slate-600 flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-            Groq Llama-3.3 Evaluation & Scheme Match Engine
+        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border">
+          <div className="text-xs font-sans text-ink-muted flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-positive stroke-[1.5]" />
+            Groq Llama-3.3 Evaluation Engine
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className={`vantage-btn-primary w-full sm:w-auto ${loading ? 'opacity-70 cursor-not-allowed' : ''}`}
+            className={`bg-accent hover:bg-accent-hover active:bg-accent/95 text-white font-sans text-sm font-semibold px-6 py-3 rounded-btn transition-colors duration-150 inline-flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto ${loading ? 'opacity-70 cursor-not-allowed' : ''}`}
           >
             {loading ? (
               <>
-                <RefreshCw className="w-4 h-4 animate-spin" />
+                <RefreshCw className="w-4 h-4 animate-spin stroke-[1.5]" />
                 <span>Evaluating Proposal...</span>
               </>
             ) : (
               <>
-                <span>Evaluate Pitch & Match Funds</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>Evaluate Proposal</span>
+                <ArrowRight className="w-4 h-4 stroke-[1.5]" />
               </>
             )}
           </button>
         </div>
 
         {loading && (
-          <div className="p-4 bg-slate-50 border border-slate-200 rounded-md space-y-2">
-            <div className="font-heading font-semibold text-xs text-slate-900 flex items-center gap-2">
-              <RefreshCw className="w-3.5 h-3.5 animate-spin text-blue-700" />
-              AI Evaluation Pipeline Executing...
+          <div className="p-5 bg-page border border-border rounded-btn space-y-2">
+            <div className="font-sans font-semibold text-xs text-ink flex items-center gap-2">
+              <RefreshCw className="w-3.5 h-3.5 animate-spin text-accent stroke-[1.5]" />
+              Institutional Evaluation Pipeline Active
             </div>
-            <div className="font-mono text-xs text-slate-700">
+            <div className="font-mono text-xs text-ink-muted">
               {loadingStep}
             </div>
           </div>
