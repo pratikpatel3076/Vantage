@@ -119,4 +119,4 @@ vantage/
 
 ## License
 
-Built for educational/hackathon purposes.
+Built for educational purposes.
