@@ -1,9 +1,15 @@
 const express = require('express');
 const router = express.Router();
+const mongoose = require('mongoose');
 const Startup = require('../models/Startup');
 const Evaluation = require('../models/Evaluation');
 const { evaluateStartupWithGroq } = require('../services/groqService');
 const { getRankedMatchesForStartup } = require('../services/matchingService');
+
+// An id that cannot exist is simply not found
+router.param('id', (req, res, next, id) =>
+  mongoose.isValidObjectId(id) ? next() : res.status(404).json({ error: "Startup not found" })
+);
 
 // POST /api/startups - Create proposal, trigger Groq evaluation, save and return both
 router.post('/', async (req, res) => {
@@ -25,6 +31,10 @@ router.post('/', async (req, res) => {
       fundingAskLakhs: Number(fundingAskLakhs),
       teamSize: Number(teamSize)
     });
+    const invalid = startup.validateSync();
+    if (invalid) {
+      return res.status(400).json({ error: `Please correct: ${Object.keys(invalid.errors).join(', ')}` });
+    }
     await startup.save();
 
     // 2. Trigger Groq evaluation synchronously
@@ -49,7 +59,7 @@ router.post('/', async (req, res) => {
     });
   } catch (error) {
     console.error("Error in POST /api/startups:", error);
-    res.status(500).json({ error: "Failed to process startup proposal: " + error.message });
+    res.status(500).json({ error: "Failed to process startup proposal" });
   }
 });
 
@@ -69,7 +79,7 @@ router.get('/:id', async (req, res) => {
     });
   } catch (error) {
     console.error("Error in GET /api/startups/:id:", error);
-    res.status(500).json({ error: "Failed to fetch startup: " + error.message });
+    res.status(500).json({ error: "Failed to fetch startup" });
   }
 });
 
@@ -85,7 +95,7 @@ router.get('/:id/matches', async (req, res) => {
     res.json(matches);
   } catch (error) {
     console.error("Error in GET /api/startups/:id/matches:", error);
-    res.status(500).json({ error: "Failed to compute matches: " + error.message });
+    res.status(500).json({ error: "Failed to compute matches" });
   }
 });
 

@@ -10,7 +10,7 @@ if (!process.env.MONGODB_URI) {
   dotenv.config({ path: path.join(__dirname, '../.env') });
 }
 
-console.log("GROQ key loaded:", process.env.GROQ_API_KEY ? `${process.env.GROQ_API_KEY.slice(0,6)}...` : "MISSING");
+console.log("GROQ key loaded:", process.env.GROQ_API_KEY ? "yes" : "MISSING");
 
 const startupRoutes = require('./routes/startupRoutes');
 const opportunityRoutes = require('./routes/opportunityRoutes');
@@ -71,7 +71,7 @@ const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/startup_i
 
 mongoose.connect(mongoUri)
   .then(async () => {
-    console.log('MongoDB connected successfully to:', mongoUri);
+    console.log('MongoDB connected successfully to:', mongoose.connection.host);
     
     // Auto-seed if zero opportunities exist
     const count = await FundingOpportunity.countDocuments();

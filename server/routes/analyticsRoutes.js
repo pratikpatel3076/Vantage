@@ -60,7 +60,7 @@ router.get('/overview', async (req, res) => {
     });
   } catch (error) {
     console.error("Error fetching analytics overview:", error);
-    res.status(500).json({ error: "Failed to load analytics: " + error.message });
+    res.status(500).json({ error: "Failed to load analytics" });
   }
 });
 

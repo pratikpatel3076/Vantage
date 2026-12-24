@@ -9,7 +9,7 @@ router.get('/', async (req, res) => {
     res.json(opportunities);
   } catch (error) {
     console.error("Error fetching opportunities:", error);
-    res.status(500).json({ error: "Failed to fetch funding opportunities: " + error.message });
+    res.status(500).json({ error: "Failed to fetch funding opportunities" });
   }
 });
 
